@@ -1,0 +1,39 @@
+﻿@using EntityLayer.Concrete
+@model List<Destination>
+@{
+    ViewData["Title"] = "GetCitiesSearchByName";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<h1>Get Cities Search By Name</h1>
+
+<form asp-action="GetCitiesSearchByName" method="get" asp-area="Member">
+    <div>
+        <p>
+            <b>Type the City to Search...</b> <input type="text" name="searchString" class="form-control" value="@ViewData["CurrentFilter"]" />
+            <br />
+            <input type="submit" value="City Search" class="btn btn-outline-warning" />
+        </p>
+    </div>
+</form>
+<table class="table table-bordered">
+    <tr>
+        <th>#</th>
+        <th>City</th>
+        <th>Date</th>
+        <th>Capacity</th>
+        <th>Price</th>
+        <th>Details</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.DestinationId</td>
+            <td>@item.City</td>
+            <td>@item.DayNight</td>
+            <td>@item.Capacity</td>
+            <td>@item.Price $</td>
+            <td><a href="#" class="btn btn-outline-info">Details</a></td>
+        </tr>
+    }
+</table>
